@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>bilet 1.1</h1>
+    <h1 id="random"></h1>
+    <h1>bilet 1.2</h1>
+    <h1><blockquote>PUSH</blockquote></h1>
+    <h1 id= "npush"></h1>
+    <h1 id = "push"></h1>
+    <h1><blockquote>POP</blockquote></h1>
+    <h1 id = "npop"></h1>
+    <h1 id = "pop"></h1>
+    <h1 ><blockquote>REDUCE</blockquote></h1>
+    <h1 id="nreduce"></h1>
+    <h1 id="reduce"></h1>
+    <h1>bilet 1.3</h1>
+    <input  type="number" id="num" onkeypress="niilber(event)" >
+    <p>Нийлбэр: <span id="hariu"></span></p>
+    <h1>bilet 1.4</h1>
+    <h1 id="nFor"></h1>
+    <h1 id= "For"></h1>
+    <h1>bilet 2.1</h1>
+    <h1><p id = "maxmin"></p></h1>
+    <h1>Хамгийн их : <span id="max"></span></h1>
+    <h1>Хамгийн бага : <span id="min"></span></h1>
+    <script>
+        let arr = [];
+        for(let i=0 ;i < 10; i++ ){
+        arr.push(Math.floor(Math.random()*10)+1)
+        }
+        document.getElementById("random").innerHTML=arr
+
+        let fruits = ["Алим", "Гадил"];
+        document.getElementById("npush").innerHTML=fruits
+        fruits.push("Жүрж");
+        document.getElementById("push").innerHTML= fruits 
+
+        document.getElementById("npop").innerHTML= fruits
+        fruits.pop("Жүрж"); 
+        document.getElementById("pop").innerHTML= fruits      
+
+        let nums = [10, 20, 30, 40];
+        document.getElementById("nreduce").innerHTML= nums
+        let sum = nums.reduce(function(a, b) {
+        return a + b;
+        }, 0);
+
+        document.getElementById("reduce").innerText = sum;
+        
+        let input = document.getElementById("num")
+        let k = 0
+        function niilber(event) {
+            if(event.key = "Enter"){
+                k += parseInt(input.value);
+            document.getElementById("hariu").textContent = k;
+            }
+        }
+        let ug = "javascript";
+        let shineUg = "";
+        document.getElementById("nFor").innerHTML = ug
+
+        for (let x in ug) {
+        if (ug[x] == "a") {
+            shineUg += "f";
+        } else {
+            shineUg += ug[x];
+        }
+        }
+
+        document.getElementById("For").innerHTML= shineUg
+
+        arr = []
+        let ihToo = 0
+        let bagaToo = 100
+            for(let i= 0; i < 10; i++){
+                arr.push(Math.floor(Math.random()*100)+1)
+            }
+            for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > ihToo) {
+            ihToo = arr[i];
+        }
+        if (arr[i] < bagaToo) {
+            bagaToo = arr[i];
+        }
+    }
+        document.getElementById("maxmin").innerHTML = arr
+        document.getElementById("max").innerHTML = ihToo
+        document.getElementById("min").innerHTML = bagaToo
+    </script>
+</body>
+</html>
